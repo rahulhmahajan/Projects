@@ -1,47 +1,15 @@
-style = ttk.Style()
+Hi All,
 
-style.theme_use("clam")
+Apologies for the late reply.
 
-style.configure(
-    "Build.TCombobox",
-    foreground="black",
-    fieldbackground="#dfff5a",
-    background="#dfff5a",
-    bordercolor="black",
-    lightcolor="black",
-    darkcolor="black",
-    borderwidth=2,
-    arrowsize=18,
-    padding=5,
-    font=("Times New Roman", 12, "bold")
-)
+As requested, please find below the draft version of the Tracefinder Tool User Guide:
 
-style.map(
-    "Build.TCombobox",
-    fieldbackground=[("readonly", "#dfff5a")],
-    selectbackground=[("readonly", "#dfff5a")],
-    selectforeground=[("readonly", "black")]
-)
+Draft Link: [Insert Link]
 
+Please note that I was unable to complete the guide due to the pending tool deployment and the ongoing discussions regarding Integrity access and user permissions for the server-hosted environment. Once these issues are resolved and the deployment approach is finalized, I will update the remaining sections and share the completed version.
 
-A stronger justification could be:
+Thank you for your understanding.
 
-Justification:
-
-The reported issue relates to comment formatting where certain comment lines wrap mid-word due to exceeding the preferred 120-character line length. The cited reference, AG-EP0312 Issue 2 - SPARK 95 Code Standards, Section 8 (Code Layout and Comments), Guideline L10, provides recommendations intended to promote readability and consistency.
-
-Section 8 explicitly focuses on coding style and layout conventions rather than functional correctness, safety, or maintainability defects. While Guideline L10 recommends breaking statements that extend beyond column 120 onto subsequent indented lines, the standard permits deviations where readability is not adversely affected and where a consistent style is maintained within the file.
-
-The identified comments remain understandable and do not impact:
-
-Executable code behaviour
-Functional requirements
-Safety requirements
-Type definitions or interfaces
-Traceability or maintainability of the implementation
-
-Therefore, this observation is considered a style-only issue with no impact on software functionality, robustness, or verification outcomes. The issue may be accepted as-is or addressed during future code-formatting activities rather than through corrective maintenance.
-
-For a SWPR closure, a concise statement could be:
-
-SWPR Justification: The reported finding concerns comment formatting only. AG-EP0312 Section 8 Guideline L10 is a readability recommendation rather than a mandatory compliance requirement. The comment wrapping does not affect functionality, safety, maintainability, or code comprehension, and therefore no code change is require
+Best Regards,
+Rahul Mahajan
+Senior Engineer
