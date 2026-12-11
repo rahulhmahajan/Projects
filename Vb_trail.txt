@@ -1,1 +1,7 @@
-The reported finding concerns comment formatting only. AG-EP0312 Section 8 Guideline L10 is a readability recommendation rather than a mandatory compliance requirement. The comment wrapping does not affect functionality, safety, maintainability, or code comprehension, and therefore no code change is required.
+The SPARK Hide annotations identified in review comment #4 have been analyzed. For fmSuppressSingle, sysInitTime, fmResetCondition, fmConfTime, fmClearTime, fmHarnTstConfTime, fmHarnTstClearTime, and numOfOccurLimit, the annotations are required because these operations access hidden body state outside the SPARK boundary. Corresponding justification comments have already been added as part of the post IP-3.3 updates.
+
+The useFMatch data variable is part of IntMaintenanceDV and already contains an appropriate justification for the hidden body state access.
+
+The fmBitPackedPosition operation was removed from the code during IP-3.3 and is therefore not applicable.
+
+As the required justifications are now present, no further action is required for this review comment.
