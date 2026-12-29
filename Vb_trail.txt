@@ -1,1 +1,49 @@
-NFPR reanalyzed. Verification of the current implementation and traceability records confirms that the previously reported issue remains unresolved. Partial traceability for requirement SRS/MNT/234 is still missing for the identified functions, and the corresponding HLRT artifacts have not been updated as specified. Consequently, the NFPR remains valid and shall remain open until the required traceability corrections are completed.
+@echo off
+setlocal EnableExtensions EnableDelayedExpansion
+REM Usage: extract_dev_tasks.bat IP_ID
+REM Requires PTC Integrity im CLI in PATH and an authenticated session.
+if "%~1"=="" (
+ echo Usage: %~nx0 IP_ID
+ exit /b 1
+)
+set "IP=%~1"
+for /f "delims=0123456789" %%A in ("%IP%") do (
+ echo ERROR: IP ID must be numeric.
+ exit /b 1
+)
+set "OUT=%~dp0DevelopmentTasks_%IP%.csv"
+set "TMP=%TEMP%\integrity_ip_%RANDOM%_%RANDOM%"
+mkdir "%TMP%" >nul 2>&1
+im viewissue --showRelationships %IP% > "%TMP%\ip.txt" 2>"%TMP%\error.txt"
+if errorlevel 1 goto :error
+findstr /B /C:"Issues:" "%TMP%\ip.txt" > "%TMP%\issues.txt"
+if errorlevel 1 (
+ echo ERROR: No Issues field found on IP %IP%.
+ goto :error
+)
+>"%OUT%" echo IP_ID,Issue_ID,Development_Task_ID
+set "ISSUES="
+for /f "tokens=1,* delims=:" %%A in ('findstr /B /C:"Issues:" "%TMP%\issues.txt"') do set "ISSUES=%%B"
+set "ISSUES=!ISSUES:,= !"
+for %%I in (!ISSUES!) do (
+ echo Processing Issue %%I...
+ im viewissue --showRelationships %%I > "%TMP%\issue.txt" 2>"%TMP%\error.txt"
+ if not errorlevel 1 (
+  REM Field name is configuration-dependent. This script recognizes a line starting Development Tasks:
+  set "TASKS="
+  for /f "tokens=1,* delims=:" %%A in ('findstr /B /C:"Development Tasks:" "%TMP%\issue.txt"') do set "TASKS=%%B"
+  set "TASKS=!TASKS:,= !"
+  for %%T in (!TASKS!) do >>"%OUT%" echo %IP%,%%I,%%T
+ ) else (
+  echo WARNING: Could not retrieve Issue %%I.
+ )
+)
+echo Done: "%OUT%"
+echo NOTE: This extracts only IDs listed in the exact field "Development Tasks:".
+echo If your Issue uses a different field or nested subtask relationships, adapt the script.
+rd /s /q "%TMP%" >nul 2>&1
+exit /b 0
+:error
+type "%TMP%\error.txt" 2>nul
+rd /s /q "%TMP%" >nul 2>&1
+exit /b 1
